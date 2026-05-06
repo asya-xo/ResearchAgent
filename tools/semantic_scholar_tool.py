@@ -1,4 +1,5 @@
 import requests
+import time
 from typing import List, Dict
 
 def search_papers(query: str) -> List[Dict]:
@@ -6,6 +7,8 @@ def search_papers(query: str) -> List[Dict]:
     Search for research papers using the Semantic Scholar API.
     Returns a list of papers with title, authors, year, citations, and URL.
     """
+    time.sleep(2)  # trying to avoid rate limiting
+    
     url = "https://api.semanticscholar.org/graph/v1/paper/search"
     params = {
         "query": query,

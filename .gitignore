@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 cache.db
 .cache/
+
+
+#run: python agent/research_agent.py
