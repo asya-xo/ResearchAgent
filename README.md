@@ -1,29 +1,29 @@
 Hej!
 For at køre agenten, kør: python agent/research_agent.py
 
-# AI Research Agent
+AI Research Agent
 En AI agent som er bygget med AutoGen og Mistral AI, som finder akademiske research artikler ved at bruge OpenAlex API
 
 
-## Hvad den gør
+Hvad den gør
 Agenten tager en forespørgsel fra user om research artikler, søger i OpenAlex efter relevante resultater, filtrerer efter år og citeringsbegrænsninger og returnerer et struktureret svar med titel, forfattere, år, antal citationer, kilde, link og forklaring.
 
-## Setup
+Setup
 
-### 1. Clone repo
-### 2. Opret virtual environment: py -3.12 -m venv venv og venv\Scripts\activate
-### 3. Installer dependencies:  pip install -r requirements.txt
-### 4. Konfigurer API (Mistral), opret en `.env` fil i rodmappen: MISTRAL_API_KEY=_____DIN_mistralkey_____
-### 5. Kør agenten: python agent/research_agent.py
+1. Clone repo
+2. Opret virtual environment: py -3.12 -m venv venv og venv\Scripts\activate
+3. Installer dependencies:  pip install -r requirements.txt
+4. Konfigurer API (Mistral), opret en `.env` fil i rodmappen: MISTRAL_API_KEY=_____DIN_mistralkey_____
+5. Kør agenten: python agent/research_agent.py
 
 
-## Eksempel forespørgsler
+Eksempel forespørgsler
 - Find en artikel om LLM-agenter udgivet efter 2022 med mindst 100 citationer
 - Find en artikel om retrieval-augmented generation før 2021 med mere end 500 citationer
 - Find en nylig artikel om AI-agenter der bruger værktøjer
 
 
-## Agent Workflow
+Agent Workflow
 1. Brugeren skriver en forespørgsel med begrænsninger (emne, år, citationer)
 2. Mistral AI forstår forespørgslen og kalder søgeværktøjet
 3. Søgeværktøjet kalder OpenAlex API'en og returnerer rigtige artikeldata
@@ -35,7 +35,7 @@ Agenten tager en forespørgsel fra user om research artikler, søger i OpenAlex 
 
 ## Reflektion
 **Hvad virkede godt?**
-Agenten fandt relevante artikler hurtigt og returnerede rigtige citationstal fra OpenAlex — ikke opfundet af LLM'en.
+Agenten fandt relevante artikler hurtigt og returnerede rigtige citationstal fra OpenAlex, ikke opfundet af LLM'en.
 
 **Hvad fejlede eller var upålideligt?**
 Semantic Scholar API'en blev rate-limited meget hurtigt, så vi skiftede til OpenAlex som er mere stabil. Agenten forsøgte nogle gange at sende ekstra argumenter til søgeværktøjet som ikke understøttes.
