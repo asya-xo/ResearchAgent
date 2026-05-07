@@ -17,6 +17,7 @@ Setup
 5. Kør agenten: python agent/research_agent.py
 
 
+
 Eksempel forespørgsler
 - Find en artikel om LLM-agenter udgivet efter 2022 med mindst 100 citationer
 - Find en artikel om retrieval-augmented generation før 2021 med mere end 500 citationer
@@ -38,7 +39,8 @@ Agent Workflow
 Agenten fandt relevante artikler hurtigt og returnerede rigtige citationstal fra OpenAlex, ikke opfundet af LLM'en.
 
 **Hvad fejlede eller var upålideligt?**
-Semantic Scholar API'en blev rate-limited meget hurtigt, så vi skiftede til OpenAlex som er mere stabil. Agenten forsøgte nogle gange at sende ekstra argumenter til søgeværktøjet som ikke understøttes.
+- Semantic Scholar API'en blev rate-limited meget hurtigt, så vi skiftede til OpenAlex. 
+- Agenten forsøgte nogle gange at spørge spørgsmål til user i stedet for at lede efter research artikler, så vi ændrede på prompten.
 
 **Hvor ofte brugte agenten tool calls?**
 Typisk én tool call per forespørgsel.
