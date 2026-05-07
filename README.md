@@ -1,5 +1,3 @@
-Hej!
-For at køre agenten, kør: python agent/research_agent.py
 
 AI Research Agent
 En AI agent som er bygget med AutoGen og Mistral AI, som finder akademiske research artikler ved at bruge OpenAlex API
