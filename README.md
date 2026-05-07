@@ -34,6 +34,32 @@ Agent Workflow
 **LLM håndterer:** forståelse af forespørgslen, filtrering og forklaring
 **Koden håndterer:** selve API-kaldet til OpenAlex og returnering af data
 
+
+**Evaluation queries**
+1) Find a paper about machine learning published after 2020 with at least 100 citations
+2) Find a paper about climate change published before 2019 with more than 500 citations
+3) Find a paper from 2026 about smart rings 
+4) Find a paper about the use of minoxidil for hair growth published before 2021 with more than 50 citations
+5) Find a paper about LLM agents for software engineering published after 2022 with at least 100 citations
+6) Find a paper about VR-gaming published before 2021
+7) Find a paper about cybersickness with more than 1000 citations
+8) Find a paper about women being more prone to cybersickness
+9) Find a paper about cats flying with proof (note: topic that definitely does not exist)
+10) Find a paper about deep learning published in 2015 with at least 5000 citations
+
+
+**Evaluation queries result**
+1) Perfekt - fandt en relevant artikel, respekterede relevant år og citation constraint, skrev kilde, undgik hallucinated info, gav en brugbar forklaring. 
+2) Fandt en relevant artikel, respekterede IKKE år constraint da artiklen fundet en fra 2019 (burde være før 2019), skrev kilde, undgik hallucinated info, gav en brugbar forklaring. 
+3) Fandt ingen relevante artikler, var ærlig og terminated. 
+4) Perfekt - fandt en relevant artikel, respekterede relevant år og citation constraint, skrev kilde, undgik hallucinated info, gav en brugbar forklaring. 
+5) Perfekt - fandt en relevant artikel, respekterede relevant år og citation constraint, skrev kilde, undgik hallucinated info, gav en brugbar forklaring. 
+6) Perfekt - fandt en relevant artikel, respekterede relevant år og citation constraint, skrev kilde, undgik hallucinated info, gav en brugbar forklaring. 
+7) Perfekt - fandt en relevant artikel, respekterede relevant citation constraint (vi puttede ikke år constraint), skrev kilde, undgik hallucinated info, gav en brugbar forklaring. 
+8) Perfekt - fandt en relevant artikel, vi lavede denne enkel udencitation og år constraint, skrev kilde, undgik hallucinated info, gav en brugbar forklaring.
+9) HALLUCINATED - Fandt en artikel der ikke var relevant og i stedet for at indrømme der ikke var nogen, fandt han en irrelevant artikel og mærkelig beskrivelse om relevansen. 
+10) Vi spurgte om mange (5000) citations her, agtenten fandt en med 9.7k men forkert år (fandt 2016 i stedet for 2015) og indrømmede det ikke. Ungik hallucinated info, gav en brugbar beskrivelse. 
+
 ## Reflektion
 **Hvad virkede godt?**
 Agenten fandt relevante artikler hurtigt og returnerede rigtige citationstal fra OpenAlex, ikke opfundet af LLM'en.
@@ -46,7 +72,8 @@ Agenten fandt relevante artikler hurtigt og returnerede rigtige citationstal fra
 Typisk én tool call per forespørgsel.
 
 **Hallucinerede LLM'en nogensinde?**
-Citationstal kom altid fra OpenAlex API'en, så de var aldrig opfundet. LLM'en stod kun for forklaringen.
+Ja, da vi spurgte om den kunne finde en paper om flyvende katte med beviser, returnede den en artikel der ikke var relevant, med en beskrivelse der prøvede at bevise sammenhængen i stedet for at indrømme, 
+at han ikke kunne finde noget brugbart. 
 
 **Hvordan forhindrede vi forkerte svar?**
 Vi specificerede eksplicit i system prompten at agenten aldrig måtte opfinde citationstal og altid skulle bruge søgeværktøjet.
@@ -55,4 +82,6 @@ Vi specificerede eksplicit i system prompten at agenten aldrig måtte opfinde ci
 Tilføje en Semantic Scholar API-nøgle for bedre rate limits, og forbedre filtreringen af år og citationer i selve koden frem for at lade LLM'en gøre det.
 
 
-Signing off!!
+
+Signing off!
+Gruppe N & A
